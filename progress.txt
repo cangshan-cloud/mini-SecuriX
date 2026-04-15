@@ -1,0 +1,72 @@
+# SecuriX — Progress Tracker
+# Status: [DONE] | [WIP] | [TODO]
+# Updated: 2026-04-15
+
+## Documentation (Phase 0 Prep)
+
+[DONE] 设计文档.md — High-level design specification
+[DONE] PRD.md — Product Requirements Document
+[DONE] APP_FLOW.md — App flow and page navigation
+[DONE] TECH_STACK.md — Locked dependency versions
+[DONE] FRONTEND_GUIDELINES.md — Frontend design system
+[DONE] BACKEND_STRUCTURE.md — Database schema
+[DONE] IMPLEMENTATION_PLAN.md — Build sequence
+[DONE] CLAUDE.md — Project context for Claude
+[DONE] progress.txt — This file
+
+## Phase 0: Environment & Project Setup
+
+[TODO] Create project directory structure (backend/, frontend/, sql/)
+[TODO] Write docker-compose.yml
+[TODO] Write sql/init.sql (9 tables + seed data)
+[TODO] Initialize Maven project with Spring Boot parent
+[TODO] Write pom.xml with all dependencies
+[TODO] Write application.yml
+[TODO] Initialize Vue project with Vite
+[TODO] Configure vite.config.js with API proxy
+
+## Phase 1: Database & Backend Foundation
+
+[TODO] Entity classes for all 9 tables
+[TODO] MyBatis mapper interfaces and XML files
+[TODO] Global exception handler
+[TODO] Unified response wrapper (Result<T>)
+[TODO] Dictionary lookup utility
+
+## Phase 2: Core Business Logic
+
+[TODO] CustomerService (open, query)
+[TODO] CommissionService (commission, stamp tax calculations)
+[TODO] OrderService (place, cancel, query available)
+[TODO] MatchService (match, refund calculations)
+[TODO] QueryService (profile, fund/position, order history)
+[TODO] ID generation utilities
+
+## Phase 3: Frontend Foundation
+
+[TODO] Element Plus, Vue Router, Pinia, Axios setup
+[TODO] App.vue with sidebar layout
+[TODO] Router configuration
+[TODO] API modules (request.js, customer.js, order.js, match.js, stock.js)
+[TODO] Pinia stores
+
+## Phase 4: Frontend Pages (Trading)
+
+[TODO] AccountOpening.vue
+[TODO] PlaceOrder.vue
+[TODO] CancelOrder.vue
+[TODO] MatchTrade.vue
+
+## Phase 5: Frontend Pages (Query)
+
+[TODO] CustomerProfile.vue
+[TODO] FundPosition.vue
+[TODO] OrderMatch.vue
+[TODO] Dashboard.vue
+
+## Phase 6: Integration & Testing
+
+[TODO] Cross-browser testing
+[TODO] Run test cases from 附件3-测试用例.xlsx
+[TODO] Bug fixes
+[TODO] Final review
