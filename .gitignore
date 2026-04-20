@@ -42,3 +42,8 @@ mysql_data/
 # Course attachments (source documents, not for repo)
 *.docx
 *.xlsx
+
+CLAUDE.md
+progress.txt
+skills-lock.json
+
