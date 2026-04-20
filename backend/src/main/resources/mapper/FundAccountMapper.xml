@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.securix.mapper.FundAccountMapper">
+
+    <resultMap id="BaseResultMap" type="com.securix.entity.FundAccount">
+        <id column="fund_acct" property="fundAcct"/>
+        <result column="cust_code" property="custCode"/>
+        <result column="cuacct_cls" property="cuacctCls"/>
+        <result column="currency" property="currency"/>
+        <result column="balance" property="balance"/>
+        <result column="available_bal" property="availableBal"/>
+        <result column="frozen_amt" property="frozenAmt"/>
+        <result column="cuacct_status" property="cuacctStatus"/>
+    </resultMap>
+
+    <select id="selectByFundAcct" resultMap="BaseResultMap">
+        SELECT * FROM fund_account WHERE fund_acct = #{fundAcct}
+    </select>
+
+    <select id="selectByCustCode" resultMap="BaseResultMap">
+        SELECT * FROM fund_account WHERE cust_code = #{custCode}
+    </select>
+
+    <insert id="insert" parameterType="com.securix.entity.FundAccount">
+        INSERT INTO fund_account (fund_acct, cust_code, cuacct_cls, currency, balance, available_bal, frozen_amt, cuacct_status)
+        VALUES (#{fundAcct}, #{custCode}, #{cuacctCls}, #{currency}, #{balance}, #{availableBal}, #{frozenAmt}, #{cuacctStatus})
+    </insert>
+
+    <update id="updateBalance" parameterType="com.securix.entity.FundAccount">
+        UPDATE fund_account
+        SET balance = #{balance}, available_bal = #{availableBal}, frozen_amt = #{frozenAmt}
+        WHERE fund_acct = #{fundAcct}
+    </update>
+
+    <select id="selectMaxFundAcct" resultType="java.lang.String">
+        SELECT MAX(fund_acct) FROM fund_account WHERE fund_acct LIKE 'F%'
+    </select>
+
+</mapper>

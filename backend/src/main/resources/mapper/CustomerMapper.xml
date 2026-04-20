@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.securix.mapper.CustomerMapper">
+
+    <resultMap id="BaseResultMap" type="com.securix.entity.Customer">
+        <id column="cust_code" property="custCode"/>
+        <result column="cust_name" property="custName"/>
+        <result column="id_type" property="idType"/>
+        <result column="id_no" property="idNo"/>
+        <result column="cuacct_cls" property="cuacctCls"/>
+        <result column="sh_acct" property="shAcct"/>
+        <result column="sz_acct" property="szAcct"/>
+        <result column="create_date" property="createDate"/>
+    </resultMap>
+
+    <select id="selectByCustCode" resultMap="BaseResultMap">
+        SELECT * FROM customer WHERE cust_code = #{custCode}
+    </select>
+
+    <insert id="insert" parameterType="com.securix.entity.Customer">
+        INSERT INTO customer (cust_code, cust_name, id_type, id_no, cuacct_cls, sh_acct, sz_acct, create_date)
+        VALUES (#{custCode}, #{custName}, #{idType}, #{idNo}, #{cuacctCls}, #{shAcct}, #{szAcct}, #{createDate})
+    </insert>
+
+    <select id="selectMaxCustCode" resultType="java.lang.String">
+        SELECT MAX(cust_code) FROM customer WHERE cust_code LIKE 'C%'
+    </select>
+
+</mapper>

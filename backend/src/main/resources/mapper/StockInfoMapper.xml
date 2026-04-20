@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.securix.mapper.StockInfoMapper">
+
+    <resultMap id="BaseResultMap" type="com.securix.entity.StockInfo">
+        <id column="stk_code" property="stkCode"/>
+        <result column="market" property="market"/>
+        <result column="stk_name" property="stkName"/>
+        <result column="stk_cls" property="stkCls"/>
+        <result column="stamp_tax_rate" property="stampTaxRate"/>
+    </resultMap>
+
+    <select id="selectByStkCode" resultMap="BaseResultMap">
+        SELECT * FROM stock_info WHERE stk_code = #{stkCode}
+    </select>
+
+</mapper>

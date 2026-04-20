@@ -16,53 +16,53 @@
 
 ## Phase 0: Environment & Project Setup
 
-[TODO] Create project directory structure (backend/, frontend/, sql/)
-[TODO] Write docker-compose.yml
-[TODO] Write sql/init.sql (9 tables + seed data)
-[TODO] Initialize Maven project with Spring Boot parent
-[TODO] Write pom.xml with all dependencies
-[TODO] Write application.yml
-[TODO] Initialize Vue project with Vite
-[TODO] Configure vite.config.js with API proxy
+[DONE] Create project directory structure (backend/, frontend/, sql/)
+[DONE] Write docker-compose.yml
+[DONE] Write sql/init.sql (9 tables + seed data)
+[DONE] Initialize Maven project with Spring Boot parent
+[DONE] Write pom.xml with all dependencies
+[DONE] Write application.yml
+[DONE] Initialize Vue project with Vite
+[DONE] Configure vite.config.js with API proxy
 
 ## Phase 1: Database & Backend Foundation
 
-[TODO] Entity classes for all 9 tables
-[TODO] MyBatis mapper interfaces and XML files
-[TODO] Global exception handler
-[TODO] Unified response wrapper (Result<T>)
-[TODO] Dictionary lookup utility
+[DONE] Entity classes for all 9 tables
+[DONE] MyBatis mapper interfaces and XML files
+[DONE] Global exception handler
+[DONE] Unified response wrapper (Result<T>)
+[DONE] Dictionary lookup utility
 
 ## Phase 2: Core Business Logic
 
-[TODO] CustomerService (open, query)
-[TODO] CommissionService (commission, stamp tax calculations)
-[TODO] OrderService (place, cancel, query available)
-[TODO] MatchService (match, refund calculations)
-[TODO] QueryService (profile, fund/position, order history)
-[TODO] ID generation utilities
+[DONE] CustomerService (open, query)
+[DONE] CommissionService (commission, stamp tax calculations)
+[DONE] OrderService (place, cancel, query available)
+[DONE] MatchService (match, refund calculations)
+[DONE] QueryService (profile, fund/position, order history)
+[DONE] ID generation utilities
 
 ## Phase 3: Frontend Foundation
 
-[TODO] Element Plus, Vue Router, Pinia, Axios setup
-[TODO] App.vue with sidebar layout
-[TODO] Router configuration
-[TODO] API modules (request.js, customer.js, order.js, match.js, stock.js)
-[TODO] Pinia stores
+[DONE] Element Plus, Vue Router, Pinia, Axios setup
+[DONE] App.vue with sidebar layout
+[DONE] Router configuration
+[DONE] API modules (request.js, customer.js, order.js, match.js, stock.js)
+[DONE] Pinia stores
 
 ## Phase 4: Frontend Pages (Trading)
 
-[TODO] AccountOpening.vue
-[TODO] PlaceOrder.vue
-[TODO] CancelOrder.vue
-[TODO] MatchTrade.vue
+[DONE] AccountOpening.vue
+[DONE] PlaceOrder.vue
+[DONE] CancelOrder.vue
+[DONE] MatchTrade.vue
 
 ## Phase 5: Frontend Pages (Query)
 
-[TODO] CustomerProfile.vue
-[TODO] FundPosition.vue
-[TODO] OrderMatch.vue
-[TODO] Dashboard.vue
+[DONE] CustomerProfile.vue
+[DONE] FundPosition.vue
+[DONE] OrderMatch.vue
+[DONE] Dashboard.vue
 
 ## Phase 6: Integration & Testing
 

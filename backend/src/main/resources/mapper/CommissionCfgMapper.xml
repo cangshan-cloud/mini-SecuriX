@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.securix.mapper.CommissionCfgMapper">
+
+    <resultMap id="BaseResultMap" type="com.securix.entity.CommissionCfg">
+        <result column="cuacct_cls" property="cuacctCls"/>
+        <result column="market" property="market"/>
+        <result column="stk_cls" property="stkCls"/>
+        <result column="comm_rate" property="commRate"/>
+    </resultMap>
+
+    <select id="selectByKeys" resultMap="BaseResultMap">
+        SELECT * FROM commission_cfg WHERE cuacct_cls = #{cuacctCls} AND market = #{market} AND stk_cls = #{stkCls}
+    </select>
+
+</mapper>

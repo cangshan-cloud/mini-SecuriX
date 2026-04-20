@@ -10,6 +10,15 @@ Thumbs.db
 # Worktrees
 .worktrees/
 
+# Claude / AI tools
+.claude/
+.agents/
+.kiro/
+.qoder/
+.trae/
+skills-lock.json
+docs/superpowers/
+
 # Backend
 backend/target/
 
@@ -23,3 +32,13 @@ frontend/dist/
 
 # MySQL data volume
 mysql_data/
+
+# Office temp files (Word/Excel lock files)
+.~*.docx
+.~*.xlsx
+~$*.docx
+~$*.xlsx
+
+# Course attachments (source documents, not for repo)
+*.docx
+*.xlsx

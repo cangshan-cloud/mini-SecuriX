@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.securix.mapper.StockPositionMapper">
+
+    <resultMap id="BaseResultMap" type="com.securix.entity.StockPosition">
+        <id column="position_id" property="positionId"/>
+        <result column="fund_acct" property="fundAcct"/>
+        <result column="market" property="market"/>
+        <result column="stk_code" property="stkCode"/>
+        <result column="stk_name" property="stkName"/>
+        <result column="total_qty" property="totalQty"/>
+        <result column="available_qty" property="availableQty"/>
+        <result column="frozen_qty" property="frozenQty"/>
+    </resultMap>
+
+    <select id="selectByFundAndStk" resultMap="BaseResultMap">
+        SELECT * FROM stock_position WHERE fund_acct = #{fundAcct} AND stk_code = #{stkCode}
+    </select>
+
+    <select id="selectByFundAcct" resultMap="BaseResultMap">
+        SELECT * FROM stock_position WHERE fund_acct = #{fundAcct}
+    </select>
+
+    <insert id="insert" parameterType="com.securix.entity.StockPosition">
+        INSERT INTO stock_position (fund_acct, market, stk_code, stk_name, total_qty, available_qty, frozen_qty)
+        VALUES (#{fundAcct}, #{market}, #{stkCode}, #{stkName}, #{totalQty}, #{availableQty}, #{frozenQty})
+    </insert>
+
+    <update id="update" parameterType="com.securix.entity.StockPosition">
+        UPDATE stock_position
+        SET total_qty = #{totalQty}, available_qty = #{availableQty}, frozen_qty = #{frozenQty}
+        WHERE position_id = #{positionId}
+    </update>
+
+</mapper>

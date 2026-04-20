@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.securix.mapper.OrderInfoMapper">
+
+    <resultMap id="BaseResultMap" type="com.securix.entity.OrderInfo">
+        <id column="order_id" property="orderId"/>
+        <result column="cust_code" property="custCode"/>
+        <result column="fund_acct" property="fundAcct"/>
+        <result column="stkex_acct" property="stkexAcct"/>
+        <result column="market" property="market"/>
+        <result column="stk_code" property="stkCode"/>
+        <result column="stk_name" property="stkName"/>
+        <result column="trd_id" property="trdId"/>
+        <result column="order_price" property="orderPrice"/>
+        <result column="order_qty" property="orderQty"/>
+        <result column="order_amt" property="orderAmt"/>
+        <result column="order_frozen_amt" property="orderFrozenAmt"/>
+        <result column="commission" property="commission"/>
+        <result column="stamp_tax" property="stampTax"/>
+        <result column="total_fee" property="totalFee"/>
+        <result column="matched_qty" property="matchedQty"/>
+        <result column="matched_amt" property="matchedAmt"/>
+        <result column="order_status" property="orderStatus"/>
+        <result column="is_withdraw" property="isWithdraw"/>
+        <result column="order_date" property="orderDate"/>
+        <result column="order_time" property="orderTime"/>
+    </resultMap>
+
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        SELECT * FROM order_info WHERE order_id = #{orderId}
+    </select>
+
+    <select id="selectByCustAndDate" resultMap="BaseResultMap">
+        SELECT * FROM order_info WHERE cust_code = #{custCode} AND order_date = #{orderDate} ORDER BY order_time DESC
+    </select>
+
+    <select id="selectByFundAndDate" resultMap="BaseResultMap">
+        SELECT * FROM order_info WHERE fund_acct = #{fundAcct} AND order_date = #{orderDate} ORDER BY order_time DESC
+    </select>
+
+    <select id="selectByStkexAndDate" resultMap="BaseResultMap">
+        SELECT * FROM order_info WHERE stkex_acct = #{stkexAcct} AND order_date = #{orderDate} ORDER BY order_time DESC
+    </select>
+
+    <select id="selectAvailableForCancel" resultMap="BaseResultMap">
+        SELECT * FROM order_info WHERE cust_code = #{custCode} AND order_status IN ('2', '7') AND is_withdraw = 'F' ORDER BY order_time DESC
+    </select>
+
+    <select id="selectAvailableForMatch" resultMap="BaseResultMap">
+        SELECT * FROM order_info WHERE cust_code = #{custCode} AND order_status IN ('2', '7') AND is_withdraw = 'F' ORDER BY order_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.securix.entity.OrderInfo">
+        INSERT INTO order_info (order_id, cust_code, fund_acct, stkex_acct, market, stk_code, stk_name, trd_id,
+            order_price, order_qty, order_amt, order_frozen_amt, commission, stamp_tax, total_fee,
+            matched_qty, matched_amt, order_status, is_withdraw, order_date, order_time)
+        VALUES (#{orderId}, #{custCode}, #{fundAcct}, #{stkexAcct}, #{market}, #{stkCode}, #{stkName}, #{trdId},
+            #{orderPrice}, #{orderQty}, #{orderAmt}, #{orderFrozenAmt}, #{commission}, #{stampTax}, #{totalFee},
+            #{matchedQty}, #{matchedAmt}, #{orderStatus}, #{isWithdraw}, #{orderDate}, #{orderTime})
+    </insert>
+
+    <update id="update" parameterType="com.securix.entity.OrderInfo">
+        UPDATE order_info
+        SET order_status = #{orderStatus}, is_withdraw = #{isWithdraw},
+            matched_qty = #{matchedQty}, matched_amt = #{matchedAmt}
+        WHERE order_id = #{orderId}
+    </update>
+
+    <select id="selectMaxOrderIdByDate" resultType="java.lang.String">
+        SELECT MAX(order_id) FROM order_info WHERE order_id LIKE CONCAT(#{datePrefix}, '%')
+    </select>
+
+</mapper>

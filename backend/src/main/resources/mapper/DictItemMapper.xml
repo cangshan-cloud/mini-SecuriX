@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.securix.mapper.DictItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.securix.entity.DictItem">
+        <result column="dict_id" property="dictId"/>
+        <result column="item_code" property="itemCode"/>
+        <result column="item_name" property="itemName"/>
+    </resultMap>
+
+    <select id="selectByKeys" resultMap="BaseResultMap">
+        SELECT * FROM dict_item WHERE dict_id = #{dictId} AND item_code = #{itemCode}
+    </select>
+
+</mapper>

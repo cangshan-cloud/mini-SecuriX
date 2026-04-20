@@ -1,0 +1,28 @@
+/* ===== Page Transition: fade-slide ===== */
+
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+/* ===== Dialog transition ===== */
+
+.glass-dialog-enter-active,
+.glass-dialog-leave-active {
+  transition: opacity 200ms ease;
+}
+
+.glass-dialog-enter-from,
+.glass-dialog-leave-to {
+  opacity: 0;
+}

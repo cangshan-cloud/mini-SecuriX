@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.securix.mapper.MatchInfoMapper">
+
+    <resultMap id="BaseResultMap" type="com.securix.entity.MatchInfo">
+        <id column="match_id" property="matchId"/>
+        <result column="order_id" property="orderId"/>
+        <result column="cust_code" property="custCode"/>
+        <result column="fund_acct" property="fundAcct"/>
+        <result column="market" property="market"/>
+        <result column="stk_code" property="stkCode"/>
+        <result column="stk_name" property="stkName"/>
+        <result column="trd_id" property="trdId"/>
+        <result column="match_price" property="matchPrice"/>
+        <result column="match_qty" property="matchQty"/>
+        <result column="match_amt" property="matchAmt"/>
+        <result column="actual_commission" property="actualCommission"/>
+        <result column="actual_stamp_tax" property="actualStampTax"/>
+        <result column="actual_total_fee" property="actualTotalFee"/>
+        <result column="match_date" property="matchDate"/>
+        <result column="match_time" property="matchTime"/>
+    </resultMap>
+
+    <select id="selectByMatchId" resultMap="BaseResultMap">
+        SELECT * FROM match_info WHERE match_id = #{matchId}
+    </select>
+
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        SELECT * FROM match_info WHERE order_id = #{orderId} ORDER BY match_time DESC
+    </select>
+
+    <select id="selectByCustAndDate" resultMap="BaseResultMap">
+        SELECT * FROM match_info WHERE cust_code = #{custCode} AND match_date = #{matchDate} ORDER BY match_time DESC
+    </select>
+
+    <select id="selectByFundAndDate" resultMap="BaseResultMap">
+        SELECT * FROM match_info WHERE fund_acct = #{fundAcct} AND match_date = #{matchDate} ORDER BY match_time DESC
+    </select>
+
+    <select id="selectByStkexAndDate" resultMap="BaseResultMap">
+        SELECT m.* FROM match_info m
+        JOIN order_info o ON m.order_id = o.order_id
+        WHERE o.stkex_acct = #{stkexAcct} AND m.match_date = #{matchDate}
+        ORDER BY m.match_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.securix.entity.MatchInfo">
+        INSERT INTO match_info (match_id, order_id, cust_code, fund_acct, market, stk_code, stk_name, trd_id,
+            match_price, match_qty, match_amt, actual_commission, actual_stamp_tax, actual_total_fee,
+            match_date, match_time)
+        VALUES (#{matchId}, #{orderId}, #{custCode}, #{fundAcct}, #{market}, #{stkCode}, #{stkName}, #{trdId},
+            #{matchPrice}, #{matchQty}, #{matchAmt}, #{actualCommission}, #{actualStampTax}, #{actualTotalFee},
+            #{matchDate}, #{matchTime})
+    </insert>
+
+    <select id="selectMaxMatchIdByDate" resultType="java.lang.String">
+        SELECT MAX(match_id) FROM match_info WHERE match_id LIKE CONCAT(#{datePrefix}, '%')
+    </select>
+
+</mapper>
